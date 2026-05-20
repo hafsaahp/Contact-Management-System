@@ -7,5 +7,6 @@ CREATE TABLE IF NOT EXISTS Contacts (
     FullName TEXT,
     PhoneNumber TEXT,
     Email TEXT,
-    Address TEXT
+    Address TEXT,
+    Category TEXT
 );

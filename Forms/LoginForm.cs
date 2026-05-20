@@ -1,27 +1,25 @@
 using System;
 using System.Windows.Forms;
-using ContactManagementSystem.Database;
-using ContactManagementSystem.Models;
 
 namespace ContactManagementSystem.Forms
 {
     public partial class LoginForm : Form
     {
-        private readonly UserRepository _userRepository = new UserRepository();
+        private const string ValidUsername = "admin";
+        private const string ValidPassword = "admin123";
 
         public LoginForm()
         {
             InitializeComponent();
         }
 
-        /// <summary>
-        /// Validates credentials against the Users table and opens the main menu.
-        /// </summary>
+        /// Login button click. Validates inputs and switches to MainForm.
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string enteredUsername = txtUsername.Text.Trim();
             string enteredPassword = txtPassword.Text.Trim();
 
+            // Ensure both fields are filled in
             if (enteredUsername == "" || enteredPassword == "")
             {
                 MessageBox.Show("Please enter username and password.",
@@ -29,19 +27,16 @@ namespace ContactManagementSystem.Forms
                 return;
             }
 
-            User user = _userRepository.ValidateLogin(enteredUsername, enteredPassword);
-
-            if (user != null)
+            // Compare inputs with hardcoded valid credentials
+            if (enteredUsername == ValidUsername && enteredPassword == ValidPassword)
             {
-                AppSession.CurrentUser = user;
-
                 MainForm mainForm = new MainForm();
                 mainForm.Show();
-                mainForm.FormClosed += (s, args) =>
-                {
-                    AppSession.CurrentUser = null;
-                    this.Show();
-                };
+
+                // when the Main Form is closed, show the Login Form again
+                // (This event handler uses a lambda expression to show the login form when the main form closes)
+                mainForm.FormClosed += (s, args) => this.Show();
+
                 this.Hide();
             }
             else
@@ -53,9 +48,7 @@ namespace ContactManagementSystem.Forms
             }
         }
 
-        /// <summary>
-        /// Closes the entire application.
-        /// </summary>
+        /// Closes the application completely 
         private void btnExit_Click(object sender, EventArgs e)
         {
             Application.Exit();

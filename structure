@@ -1,29 +1,22 @@
 ContactManagementSystem/
   Program.cs                 - Application entry (Login first)
-  AppSession.cs              - Logged-in user session
   ContactManagementSystem.csproj
   ContactManagementSystem.sln
   app.manifest
   Forms/
-    LoginForm.cs             - Authentication
-    MainForm.cs              - Dashboard + navigation
+    LoginForm.cs             - Single login (admin / admin123)
+    MainForm.cs              - Menu + contact count
     AddContactForm.cs        - Create contact
     ViewContactsForm.cs      - Read / search / delete contacts
     EditContactForm.cs       - Update contact
-    UserManagementForm.cs    - CRUD users (Admin)
-    ContactReportForm.cs     - Print / export report
   Models/
     Contact.cs
-    User.cs
   Database/
     DbConnection.cs
     BaseRepository.cs
     ContactRepository.cs
-    UserRepository.cs
     DatabaseSetup.cs
     CreateTables.sql
-  Documentation/
-    generate_student_pdf.py
   DEPLOYMENT.md
   REPOSITORY.txt
   README.md

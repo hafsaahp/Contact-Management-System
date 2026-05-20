@@ -17,6 +17,8 @@ namespace ContactManagementSystem.Forms
         {
             this.lblSearch = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
+            this.lblCategoryFilter = new System.Windows.Forms.Label();
+            this.cmbCategoryFilter = new System.Windows.Forms.ComboBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
@@ -30,7 +32,7 @@ namespace ContactManagementSystem.Forms
             // 
             this.lblSearch.AutoSize = true;
             this.lblSearch.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSearch.Location = new System.Drawing.Point(18, 23);
+            this.lblSearch.Location = new System.Drawing.Point(18, 37);
             this.lblSearch.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSearch.Name = "lblSearch";
             this.lblSearch.Size = new System.Drawing.Size(74, 28);
@@ -40,11 +42,32 @@ namespace ContactManagementSystem.Forms
             // txtSearch
             // 
             this.txtSearch.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtSearch.Location = new System.Drawing.Point(112, 18);
+            this.txtSearch.Location = new System.Drawing.Point(112, 32);
             this.txtSearch.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(373, 34);
             this.txtSearch.TabIndex = 1;
+            // 
+            // lblCategoryFilter
+            // 
+            this.lblCategoryFilter.AutoSize = true;
+            this.lblCategoryFilter.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblCategoryFilter.Location = new System.Drawing.Point(18, 88);
+            this.lblCategoryFilter.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCategoryFilter.Name = "lblCategoryFilter";
+            this.lblCategoryFilter.Size = new System.Drawing.Size(92, 28);
+            this.lblCategoryFilter.TabIndex = 7;
+            this.lblCategoryFilter.Text = "Category:";
+            // 
+            // cmbCategoryFilter
+            // 
+            this.cmbCategoryFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategoryFilter.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbCategoryFilter.Location = new System.Drawing.Point(112, 83);
+            this.cmbCategoryFilter.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbCategoryFilter.Name = "cmbCategoryFilter";
+            this.cmbCategoryFilter.Size = new System.Drawing.Size(220, 36);
+            this.cmbCategoryFilter.TabIndex = 8;
             // 
             // btnSearch
             // 
@@ -67,7 +90,7 @@ namespace ContactManagementSystem.Forms
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnRefresh.Location = new System.Drawing.Point(668, 15);
+            this.btnRefresh.Location = new System.Drawing.Point(667, 15);
             this.btnRefresh.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(135, 54);
@@ -82,7 +105,7 @@ namespace ContactManagementSystem.Forms
             this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEdit.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnEdit.Location = new System.Drawing.Point(825, 15);
+            this.btnEdit.Location = new System.Drawing.Point(826, 15);
             this.btnEdit.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.Size = new System.Drawing.Size(135, 54);
@@ -97,7 +120,7 @@ namespace ContactManagementSystem.Forms
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnDelete.Location = new System.Drawing.Point(980, 15);
+            this.btnDelete.Location = new System.Drawing.Point(938, 79);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(180, 54);
@@ -112,7 +135,7 @@ namespace ContactManagementSystem.Forms
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnBack.Location = new System.Drawing.Point(1135, 15);
+            this.btnBack.Location = new System.Drawing.Point(983, 14);
             this.btnBack.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(135, 54);
@@ -127,7 +150,7 @@ namespace ContactManagementSystem.Forms
             this.dgvContacts.AllowUserToDeleteRows = false;
             this.dgvContacts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvContacts.ColumnHeadersHeight = 34;
-            this.dgvContacts.Location = new System.Drawing.Point(18, 92);
+            this.dgvContacts.Location = new System.Drawing.Point(18, 165);
             this.dgvContacts.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvContacts.MultiSelect = false;
             this.dgvContacts.Name = "dgvContacts";
@@ -135,16 +158,18 @@ namespace ContactManagementSystem.Forms
             this.dgvContacts.RowHeadersVisible = false;
             this.dgvContacts.RowHeadersWidth = 62;
             this.dgvContacts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvContacts.Size = new System.Drawing.Size(1140, 692);
+            this.dgvContacts.Size = new System.Drawing.Size(1100, 619);
             this.dgvContacts.TabIndex = 6;
             // 
             // ViewContactsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1285, 815);
+            this.ClientSize = new System.Drawing.Size(1136, 815);
             this.Controls.Add(this.lblSearch);
             this.Controls.Add(this.txtSearch);
+            this.Controls.Add(this.lblCategoryFilter);
+            this.Controls.Add(this.cmbCategoryFilter);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.btnRefresh);
             this.Controls.Add(this.btnEdit);
@@ -167,6 +192,8 @@ namespace ContactManagementSystem.Forms
         // Control declarations
         private System.Windows.Forms.Label          lblSearch;
         private System.Windows.Forms.TextBox        txtSearch;
+        private System.Windows.Forms.Label          lblCategoryFilter;
+        private System.Windows.Forms.ComboBox       cmbCategoryFilter;
         private System.Windows.Forms.Button         btnSearch;
         private System.Windows.Forms.Button         btnRefresh;
         private System.Windows.Forms.Button         btnEdit;

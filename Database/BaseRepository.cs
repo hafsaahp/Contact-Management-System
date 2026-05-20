@@ -5,12 +5,14 @@ using Microsoft.Data.Sqlite;
 namespace ContactManagementSystem.Database
 {
     /// <summary>
-    /// Shared ADO.NET helpers for all repositories.
+    /// Base class containing helper methods for SQLite database operations.
+    /// Inheriting from this class allows other repositories to easily perform queries.
     /// </summary>
     public abstract class BaseRepository
     {
         /// <summary>
-        /// Opens a new SQLite connection. Caller should use using block.
+        /// Creates a new connection to the SQLite database.
+        /// The caller must wrap this in a 'using' statement to ensure it is closed properly.
         /// </summary>
         protected SqliteConnection CreateConnection()
         {
@@ -18,24 +20,34 @@ namespace ContactManagementSystem.Database
         }
 
         /// <summary>
-        /// Runs INSERT/UPDATE/DELETE and returns rows affected.
+        /// Executes INSERT, UPDATE, or DELETE queries.
+        /// Returns the number of database rows affected.
         /// </summary>
+        /// <param name="sql">The SQL statement to execute.</param>
+        /// <param name="bindParameters">Action delegate to bind parameter values to prevent SQL injection.</param>
         protected int ExecuteNonQuery(string sql, Action<SqliteCommand> bindParameters)
         {
+            // 'using' ensures the connection and command are closed and disposed automatically
             using (SqliteConnection conn = CreateConnection())
             {
                 conn.Open();
                 using (SqliteCommand cmd = new SqliteCommand(sql, conn))
                 {
-                    bindParameters?.Invoke(cmd);
+                    // Bind parameters if they exist (e.g., name, phone number, etc.)
+                    if (bindParameters != null)
+                    {
+                        bindParameters(cmd);
+                    }
                     return cmd.ExecuteNonQuery();
                 }
             }
         }
 
         /// <summary>
-        /// Runs a scalar query (e.g. COUNT).
+        /// Executes a query that returns a single/scalar value (e.g., COUNT(*)).
         /// </summary>
+        /// <param name="sql">The SQL query to execute.</param>
+        /// <param name="bindParameters">Action delegate to bind parameter values.</param>
         protected int ExecuteScalarInt(string sql, Action<SqliteCommand> bindParameters)
         {
             using (SqliteConnection conn = CreateConnection())
@@ -43,16 +55,25 @@ namespace ContactManagementSystem.Database
                 conn.Open();
                 using (SqliteCommand cmd = new SqliteCommand(sql, conn))
                 {
-                    bindParameters?.Invoke(cmd);
+                    // Check if there are parameters to bind to prevent SQL injection
+                    if (bindParameters != null)
+                    {
+                        bindParameters(cmd);
+                    }
                     object result = cmd.ExecuteScalar();
+                    
+                    // Convert result to int safely (handles null or database values)
                     return Convert.ToInt32(result);
                 }
             }
         }
 
         /// <summary>
-        /// Runs SELECT and loads results into a DataTable for DataGridView binding.
+        /// Executes a SELECT query and loads all returned records into a DataTable.
+        /// Used for displaying lists of data in UI controls like DataGridView.
         /// </summary>
+        /// <param name="sql">The SELECT query to execute.</param>
+        /// <param name="bindParameters">Action delegate to bind parameters (e.g., search text).</param>
         protected DataTable ExecuteDataTable(string sql, Action<SqliteCommand> bindParameters)
         {
             using (SqliteConnection conn = CreateConnection())
@@ -60,10 +81,16 @@ namespace ContactManagementSystem.Database
                 conn.Open();
                 using (SqliteCommand cmd = new SqliteCommand(sql, conn))
                 {
-                    bindParameters?.Invoke(cmd);
+                    // Check if there are search or filter parameters to bind
+                    if (bindParameters != null)
+                    {
+                        bindParameters(cmd);
+                    }
                     using (SqliteDataReader reader = cmd.ExecuteReader())
                     {
                         DataTable table = new DataTable();
+                        
+                        // Loads row data and column schema from SqliteDataReader into memory
                         table.Load(reader);
                         return table;
                     }
